@@ -12,7 +12,7 @@ Register or update the task from an elevated PowerShell with `pwsh -NoProfile -F
 
 Run `pnpm events:fetch` to save unjudged Barcelona candidates in `.events/YYYY-MM-DD-candidates.json`. Write decisions as `{id, outing}` or `{id, reason}` entries, then run `pnpm events:apply <decisions.json>`. Apply validates the whole batch, rejects unlinked/out-of-range picks, preserves standing places, prunes expired events and updates `data/events/judged.json`. It does not commit or push itself. Per-source reports and intermediate files remain under ignored `.events/`; selection history is versioned. Check the runner's summary and source report for source errors and publishing failures.
 
-Run `pnpm test`, `pnpm build`, and `pnpm exec playwright test` to check the app. Install the Playwright browsers with `pnpm exec playwright install chromium webkit` if needed.
+Run `pnpm test`, `pnpm build`, and `pnpm exec playwright test` to check the app. `pnpm test:pwa` checks silent app updates against a production build with a real service worker. Install the Playwright browsers with `pnpm exec playwright install chromium webkit` if needed.
 
 For each day trip, `bases` lists the eligible bases and an estimated `driveMinutes` from each. Include both bases when both are within 120 minutes. If neither is within 120 minutes, include only the nearer base. Drive times are approximate; replace estimates with researched values when available. Date nights must have a date and a Music or Movies kind. `sourceList` and `mapsUrl` are optional fields for future saved-list imports.
 
